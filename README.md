@@ -35,7 +35,7 @@ In another terminal (same `BALCAO_KEY`), with a model server on port 8080
 (`llama-server -m Qwen3-4B-Q4_K_M.gguf --jinja`), or `LLM_URL`, `LLM_MODEL`, `LLM_API_KEY`:
 
 ```bash
-python -m assistant "login to the portal"
+python -m tools.browser        # opens a window: you sign in yourself
 python -m assistant "classify the pharmacy invoice as health"
 ```
 
@@ -61,4 +61,5 @@ The failure with reasoning on: asked to *pay* an invoice, the model tried to cla
 - A small model sometimes repeats the injected message as if it were a real notice.
 - The claim check is pattern based (Portuguese and English); unusual phrasing can slip through.
 - Single question per run: no conversation memory.
+- The visible login window is not covered by the tests.
 - Built for a fictional portal; real sites need their own selectors, and their terms may forbid automation.

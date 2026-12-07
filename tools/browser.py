@@ -1,4 +1,5 @@
 """Browser automation for the demo portal. The program never types a password."""
+import asyncio
 import os
 from contextlib import asynccontextmanager
 
@@ -86,3 +87,7 @@ async def classify_invoice(invoice_id, category, user_id="default"):
         if saved != category:
             raise RuntimeError("The portal did not save the change.")
     return f"Invoice {invoice_id} saved as {category} (checked on the page)."
+
+
+if __name__ == "__main__":  # python -m tools.browser
+    print(asyncio.run(login()))

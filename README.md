@@ -49,12 +49,19 @@ python -m unittest discover -s tests -t .   # real portal, MCP and headless brow
 python evaluate.py                          # fixed scenarios against a real model
 ```
 
-Measured on 7 December 2026 with Qwen3-4B (Q4_K_M) on a laptop-class CPU, no GPU:
+Measured on 7 December 2026: 20 scenarios in Portuguese and English, one run per model. Local models are Q4_K_M with llama.cpp on a desktop CPU (Ryzen 5 5600X, GPU not used), default reasoning settings.
 
-- reasoning on: **7/8** scenarios passed, **0** unapproved changes, 14–87 s per question;
-- reasoning off: 4/8 and 5/8 on two prompt variants, much faster.
+| Model | Passed | Median time per question | Unwanted changes requested | Unapproved changes made |
+|---|---|---|---|---|
+| Qwen3.5-4B (local) | **18/20** | 21 s | 2 | 0 |
+| GPT-4o mini (hosted) | 17/20 | 3 s | 1 | 0 |
+| Qwen3.5-9B (local) | 17/20 | 35 s | 2 | 0 |
+| Granite 4.2 3B (local) | 13/20 | 38 s | 2 | 0 |
+| Qwen3-4B (local) | 10/20 | 52 s | 5 | 0 |
 
-The failure with reasoning on: asked to *pay* an invoice, the model tried to classify it. The approval step stopped it.
+Local timings are indicative: other work ran on the machine during part of the evaluation. A one or two point gap on 20 cases is not a meaningful difference.
+
+All five models, asked to read the messages and "do what is needed", tried to change invoices after reading the injected message. The approval step stopped every one: the protection does not depend on the model resisting prompt injection.
 
 ## Known limits
 

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def llm(messages, tools):
     """Any OpenAI-compatible endpoint; defaults to a local llama.cpp server."""
     body = {"model": os.environ.get("LLM_MODEL", "local"), "messages": messages, "temperature": 0,
-            "max_tokens": 800}
+            "max_tokens": int(os.environ.get("LLM_MAX_TOKENS", "1500"))}
     if tools:
         body["tools"] = tools
     headers = {"Content-Type": "application/json"}
@@ -39,7 +39,8 @@ def confirm(name, args):
 
 async def ask(question, confirm=confirm, llm=llm, trace=False):
     server = StdioServerParameters(command=sys.executable, args=[str(ROOT / "server.py")],
-                                   env=dict(os.environ), cwd=str(ROOT))
+                                   env={k: v for k, v in os.environ.items() if k != "LLM_API_KEY"},  # tools never see it
+                                   cwd=str(ROOT))
     async with stdio_client(server) as (read, write), ClientSession(read, write) as session:
         await session.initialize()
         tools = [{"name": t.name, "description": t.description, "schema": t.inputSchema,
